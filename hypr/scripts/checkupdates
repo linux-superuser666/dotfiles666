@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-ICON="$HOME/.config/quickshell/assets/icons/package64.png"
+ICON="$HOME/.config/quickshell/assets/icons/package.png"
 UPDATES=$(checkupdates 2>/dev/null)
 COUNT=$(echo "$UPDATES" | wc -l)
 
