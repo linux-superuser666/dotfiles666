@@ -2,9 +2,13 @@ import QtQuick
 import Quickshell.Io
 
 Item {
+    // kamu mau default 1 → kita pertahankan 👍
+
     id: root
 
-    property int brightness: 0
+    // 0–100 (persen)
+    property int brightness: 100
+    // nilai max dari device
     property int maxValue: 1
 
     function updateBrightness(percent) {
@@ -22,6 +26,7 @@ Item {
         brightMax.running = true;
     }
 
+    // 🔥 ambil max brightness
     Process {
         id: brightMax
 
@@ -32,7 +37,7 @@ Item {
                 const v = parseInt(data.trim());
                 if (v > 0) {
                     root.maxValue = v;
-                    // 🔥 SET DEFAULT BRIGHTNESS = 100%
+                    // 🔥 default tetap terang (sesuai keinginan kamu)
                     root.updateBrightness(100);
                     brightProc.running = true;
                 }
@@ -41,6 +46,7 @@ Item {
 
     }
 
+    // 🔥 ambil current brightness
     Process {
         id: brightProc
 
@@ -49,7 +55,7 @@ Item {
         stdout: SplitParser {
             onRead: (data) => {
                 const cur = parseInt(data.trim());
-                if (cur > 0 && root.maxValue > 0)
+                if (cur >= 0 && root.maxValue > 0)
                     root.brightness = Math.round((cur / root.maxValue) * 100);
 
             }
@@ -57,12 +63,14 @@ Item {
 
     }
 
+    // 🔥 set brightness
     Process {
         id: setBrightness
     }
 
+    // 🔥 polling ringan (biar tetap sync kalau diubah dari luar)
     Timer {
-        interval: 2000
+        interval: 3000
         repeat: true
         running: true
         onTriggered: brightProc.running = true

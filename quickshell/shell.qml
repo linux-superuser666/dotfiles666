@@ -1,5 +1,9 @@
 //@ pragma Env QSG_RENDER_LOOP=threaded
+//@ pragma Env QSG_RHI_BACKEND=opengl
+//@ pragma Env QT_QPA_PLATFORM=wayland
 //@ pragma Env QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000
+//@ pragma Env QSG_RHI_BACKEND=opengl
+//@ pragma Env QT_QPA_PLATFORM=wayland
 //pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -10,11 +14,9 @@ import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
 import Quickshell.Services.Pipewire
 import Quickshell.Wayland
-import qs.components.wrapper
-import qs.content
-import qs.panel
-import qs.popup
-import qs.widgets
+import qs.huds
+import qs.overlays
+import qs.panels
 
 ShellRoot {
     Variants {
@@ -23,40 +25,51 @@ ShellRoot {
         delegate: Scope {
             required property var modelData
 
-            ScreenRecordPanel {
+            SystemMonitor {
                 screen: modelData
             }
 
-            ScreenShotPanel {
+            Network {
                 screen: modelData
             }
 
-            NetworkPanel {
+            Options {
                 screen: modelData
             }
 
-            LauncherPanel {
+            HyprNodes {
                 screen: modelData
             }
 
-            NotifyPanel {
-                screen: modelData
-                notificationServer: notificationServer
-            }
-
-            NotificationServer {
-                id: notificationServer
-            }
-
-            ScannerLeft {
+            Chrono {
                 screen: modelData
             }
 
-            ScannerRight {
+            CalendarPopUp {
                 screen: modelData
             }
 
-            BinTopRight {
+            AccessNodes {
+                screen: modelData
+            }
+
+            Wallpaper {
+                screen: modelData
+            }
+
+            Lockscreen {
+                screen: modelData
+            }
+
+            PixelPick {
+                screen: modelData
+            }
+
+            DiskPopUp {
+                screen: modelData
+            }
+
+            RadioPopUp {
                 screen: modelData
             }
 
@@ -64,48 +77,49 @@ ShellRoot {
                 screen: modelData
             }
 
-            ChronoPanel {
+            NetPopUp {
                 screen: modelData
             }
 
-            SystemPanel {
+            BattPopUp {
                 screen: modelData
             }
 
-            ControlPanel {
+            AppSwitch {
                 screen: modelData
             }
 
-            WinSwitchPanel {
+            QuickCtrl {
                 screen: modelData
             }
 
-            WLogOutPanel {
+            PixelHack {
                 screen: modelData
             }
 
-            HyprPanel {
+            Launcher {
                 screen: modelData
             }
 
-            SuperUserPanel {
+            ToDo {
                 screen: modelData
             }
 
-            LevelPanel {
+            Quickhack {
                 screen: modelData
             }
 
-            NetInfo {
+            NotifyPopUp {
                 screen: modelData
             }
 
-            QuickHack {
+            Notification {
                 screen: modelData
+                notificationServer: notificationServer
             }
 
-            AppsFrame {
-                screen: modelData
+            NotificationServer {
+                id: notificationServer
             }
 
             Connections {

@@ -1,12 +1,13 @@
 import QtQuick
 import Quickshell.Io
+import qs.states
 
 Item {
-    id: volumeService
+    id: root
 
     property int level: 0
     property int step: 5
-    property bool autoPoll: true
+    property bool autoPoll: QuickCtrlState.quickCtrlActive
 
     function up() {
         volUpProc.running = true;
@@ -39,7 +40,7 @@ Item {
             onRead: (data) => {
                 const m = data.match(/([\d.]+)/);
                 if (m)
-                    volumeService.level = Math.round(parseFloat(m[1]) * 100);
+                    root.level = Math.round(parseFloat(m[1]) * 100);
 
             }
         }

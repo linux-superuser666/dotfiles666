@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import qs.styles
+import qs.components.styles
 
 Shape {
     // "left"
@@ -16,8 +16,8 @@ Shape {
     // kiri / kanan
     property string direction: "left"
 
-    width: boxWidth
-    height: boxHeight
+    width: root.boxWidth
+    height: root.boxHeight
 
     // ===== FILL =====
     ShapePath {

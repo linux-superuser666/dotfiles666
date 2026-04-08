@@ -315,4 +315,25 @@ Singleton {
         }
     }
 
+   function openConnectionEditor(): void {
+        connectionEditorProcess.running = false;
+        connectionEditorProcess.running = true;
+    }
+
+    Process {
+        id: connectionEditorProcess
+        running: false
+
+        command: ["bash", "-c", `
+            if command -v gnome-control-center >/dev/null 2>&1; then
+                gnome-control-center network;
+            elif command -v nm-connection-editor >/dev/null 2>&1; then
+                nm-connection-editor;
+            elif command -v nmtui >/dev/null 2>&1; then
+                xterm -e nmtui;
+            else
+                notify-send "No network connection editor installed";
+            fi
+        `]
+    }
 }

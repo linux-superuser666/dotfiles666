@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
-import qs.state
+import qs.states
 
 Item {
     id: root
@@ -26,7 +26,7 @@ Item {
 
         interval: 1000
         repeat: false
-        running: GlobalState.winSwitchActive
+        running: AppSwitchState.appSwitchActive
         triggeredOnStart: false
         onTriggered: {
             refresh();
@@ -39,9 +39,9 @@ Item {
         command: ["sh", "-c", "hyprctl clients -j"]
         running: false
         onExited: {
+            //console.log("Loaded windows:", windows.length);
             try {
                 root.windows = JSON.parse(buffer);
-                console.log("Loaded windows:", windows.length);
             } catch (e) {
                 console.warn("JSON parse error", e);
             }

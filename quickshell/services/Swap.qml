@@ -6,7 +6,7 @@ Item {
 
     property int totalSwap: 1
     property int swapUse: 0
-    property int swapPercent: Math.round((swapUse / totalSwap) * 100)
+    property int swapPercent: totalSwap > 0 ? Math.min(100, Math.round((swapUse / totalSwap) * 100)) : 0
     property int swapSlotsUsed: Math.ceil(swapPercent / 10)
 
     Process {
